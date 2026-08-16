@@ -15,7 +15,7 @@ import os
 import numpy as np
 import pandas as pd
 import streamlit as st
-from xgboost import XGBClassifier
+import xgboost as xgb
 
 # --------------------------------------------------------------------------
 # Page configuration
@@ -89,16 +89,23 @@ PRESETS = {
 
 @st.cache_resource
 def load_model():
+    """Load the trained booster.
+
+    The native Booster API is used rather than the XGBClassifier wrapper so that
+    scikit-learn is not required at runtime. This keeps the deployed container
+    small and avoids source builds on Python versions that lack sklearn wheels.
+    """
     with open(META_PATH) as fh:
         meta = json.load(fh)
-    clf = XGBClassifier()
-    clf.load_model(MODEL_PATH)
-    return clf, meta
+    booster = xgb.Booster()
+    booster.load_model(MODEL_PATH)
+    return booster, meta
 
 
-def classify(clf, meta, values):
-    x = np.array([[values[f] for f in meta["features"]]], dtype=float)
-    proba = clf.predict_proba(x)[0]
+def classify(booster, meta, values):
+    x = np.array([[values[f] for f in meta["features"]]], dtype=np.float32)
+    dmat = xgb.DMatrix(x, feature_names=meta["features"])
+    proba = booster.predict(dmat)[0]
     idx = int(np.argmax(proba))
     return meta["classes"][idx], proba
 
@@ -106,7 +113,7 @@ def classify(clf, meta, values):
 # --------------------------------------------------------------------------
 # Header
 # --------------------------------------------------------------------------
-clf, meta = load_model()
+booster, meta = load_model()
 
 st.title("BOD-Free Water Quality Decision Support System")
 st.markdown(
@@ -149,7 +156,7 @@ st.sidebar.caption(
 # --------------------------------------------------------------------------
 # Main: prediction
 # --------------------------------------------------------------------------
-label, proba = classify(clf, meta, values)
+label, proba = classify(booster, meta, values)
 colour, action, guidance = CLASS_INFO[label]
 confidence = float(np.max(proba))
 
