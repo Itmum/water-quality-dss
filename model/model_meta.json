@@ -1,0 +1,70 @@
+{
+  "features": [
+    "Ammonia (mg/l)",
+    "Dissolved Oxygen (mg/l)",
+    "Orthophosphate (mg/l)",
+    "pH (ph units)",
+    "Temperature (cel)",
+    "Nitrogen (mg/l)",
+    "Nitrate (mg/l)"
+  ],
+  "short": [
+    "NH3",
+    "DO",
+    "PO4",
+    "pH",
+    "Temp",
+    "TN",
+    "NO3"
+  ],
+  "classes": [
+    "Excellent",
+    "Fair",
+    "Good",
+    "Marginal",
+    "Poor"
+  ],
+  "accuracy": 0.9399,
+  "macro_f1": 0.9396834109186207,
+  "train_country": "England",
+  "n_train": 80000,
+  "defaults": {
+    "Ammonia (mg/l)": 0.279,
+    "Dissolved Oxygen (mg/l)": 10.2,
+    "Orthophosphate (mg/l)": 0.2765,
+    "pH (ph units)": 7.78,
+    "Temperature (cel)": 11.46,
+    "Nitrogen (mg/l)": 5.0,
+    "Nitrate (mg/l)": 4.5
+  },
+  "ranges": {
+    "Ammonia (mg/l)": [
+      0.0,
+      49.3
+    ],
+    "Dissolved Oxygen (mg/l)": [
+      0.0,
+      13.5
+    ],
+    "Orthophosphate (mg/l)": [
+      0.0,
+      13.0
+    ],
+    "pH (ph units)": [
+      0.0,
+      8.68
+    ],
+    "Temperature (cel)": [
+      0.0,
+      21.87
+    ],
+    "Nitrogen (mg/l)": [
+      0.0,
+      36.90099999999948
+    ],
+    "Nitrate (mg/l)": [
+      0.0,
+      31.4
+    ]
+  }
+}
